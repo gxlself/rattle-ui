@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<style>body{font:16px system-ui;margin:32px;background:#f5f6f8;color:#182230}button{padding:12px;border:1px solid #bbb;border-radius:8px;background:white;cursor:pointer}main{max-width:480px;margin:auto}</style><main id="app"></main>
+<script>
+window.renderTree = (revision, root) => {
+ function build(n) {
+  const c=n.component; let e;
+  if(c.type==='column'){e=document.createElement('div');e.style.display='flex';e.style.flexDirection='column';e.style.gap=Math.min(c.spacing,128)+'px';for(const child of n.children)e.append(build(child));}
+  else if(c.type==='text'){e=document.createElement('p');e.textContent=c.value;}
+  else if(c.type==='button'){e=document.createElement('button');e.textContent=c.label;e.onclick=()=>window.ipc.postMessage(JSON.stringify({target:n.id,revision}));}
+  else throw Error('unknown component');
+  return e;
+ }
+ document.getElementById('app').replaceChildren(build(root));
+};
+</script>
